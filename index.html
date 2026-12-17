@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Moral Memo — นิทานออฟฟิศ ฝึกอังกฤษไปด้วยกัน</title>
+<meta name="description" content="นิทานออฟฟิศสั้นๆ ฝึกอังกฤษไปด้วยกัน">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="hero">
+<div class="wrap">
+<div class="cover-frame">
+<img class="cover" src="assets/brand/cover.jpg" alt="Hare, Tortoise, Fox and Owl — Moral Memo cast">
+<div class="sticky-note">นิทานออฟฟิศสั้นๆ ฝึกอังกฤษไปด้วยกัน</div>
+</div>
+<h1>Moral Memo<span class="brand-dot">.</span></h1>
+<a class="fb-link" href="https://www.facebook.com/profile.php?id=1478853565314411" target="_blank" rel="noopener">📘 ดูเพจ Facebook</a>
+<div><span class="points-badge" data-total>แต้มรวม: 0 คะแนน</span></div>
+</div></div>
+<div class="wrap">
+<section>
+<h2 class="section-title"><span class="tag">🎬</span> ตอนทั้งหมด</h2>
+<div class="ep-grid">
+<a class="ep-card" data-ep="ep01-hare-tortoise-dev" href="episodes/ep01-hare-tortoise-dev/index.html">
+<img src="episodes/ep01-hare-tortoise-dev/thumb.jpg" alt="The Hare and the Tortoise">
+<div class="scrim"></div>
+<div class="body">
+<h3>The Hare and the Tortoise</h3>
+<p class="sub">Dev Edition</p>
+<div class="meta">
+<span class="chip">คำศัพท์ 10 คำ</span>
+<span class="chip stars" data-stars>★ 0/9 · 0 คะแนน</span>
+</div></div></a>
+<a class="ep-card" data-ep="ep02-fox-grapes-ai" href="episodes/ep02-fox-grapes-ai/index.html">
+<img src="episodes/ep02-fox-grapes-ai/thumb.jpg" alt="The Fox and the Grapes">
+<div class="scrim"></div>
+<div class="body">
+<h3>The Fox and the Grapes</h3>
+<p class="sub">AI Edition</p>
+<div class="meta">
+<span class="chip">คำศัพท์ 10 คำ</span>
+<span class="chip stars" data-stars>★ 0/9 · 0 คะแนน</span>
+</div></div></a>
+</div>
+</section>
+<section>
+<h2 class="section-title"><span class="tag">🏆</span> Leaderboard ประจำสัปดาห์</h2>
+<div class="leaderboard-placeholder">เร็วๆ นี้ — ล็อกอินด้วย Facebook ได้ แต่ไม่บังคับ</div>
+</section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>Moral Memo · <a href="https://www.facebook.com/profile.php?id=1478853565314411" target="_blank" rel="noopener">เฟซบุ๊กเพจ</a></p>
+    <p><a href="privacy.html">นโยบายความเป็นส่วนตัว / Privacy</a> · <a href="data-deletion.html">ลบข้อมูล / Data deletion</a></p>
+  </div>
+</footer>
+</body>
+</html>
+
+<script src="assets/js/points.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  MM.renderTotalBadge(document.querySelector('.points-badge[data-total]'));
+  document.querySelectorAll('.ep-card[data-ep]').forEach(function(card){
+    var epId = card.getAttribute('data-ep');
+    var s = MM.episodeSummary(epId);
+    var chip = card.querySelector('[data-stars]');
+    if(chip) chip.textContent = '★ ' + s.starsSum + '/' + s.maxStars + ' · ' + s.points + ' คะแนน';
+  });
+});
+</script>
