@@ -2,7 +2,30 @@
 (() => {
   'use strict';
   const clip = new Audio();
+  clip.preload = 'auto';
   let active;
+
+  // Phones felt a lag between tap and sound: the clip was only fetched on tap.
+  // Clips are ~11 KB, so warm every clip on the page into memory once it is idle.
+  const blobs = new Map();
+  const warm = src => {
+    if (blobs.has(src)) return;
+    blobs.set(src, null);
+    fetch(src).then(r => (r.ok ? r.blob() : null)).then(b => {
+      if (b) blobs.set(src, URL.createObjectURL(b));
+    }).catch(() => {});
+  };
+  const warmPage = () => {
+    const srcs = [...new Set([...document.querySelectorAll('[data-audio]')].map(b => b.dataset.audio))];
+    srcs.slice(0, 120).forEach(warm);
+  };
+  if ('requestIdleCallback' in window) requestIdleCallback(warmPage, { timeout: 1500 });
+  else setTimeout(warmPage, 600);
+  // Late-rendered buttons (games, archive) warm on first touch.
+  document.addEventListener('pointerdown', event => {
+    const button = event.target.closest('[data-audio]');
+    if (button) warm(button.dataset.audio);
+  }, { passive: true });
 
   MM.stop = () => {
     clip.pause();
@@ -19,7 +42,7 @@
     const toggle = button && button === active && !clip.paused;
     MM.stop();
     if (toggle) return;
-    clip.src = src;
+    clip.src = blobs.get(src) || src;
     active = button;
     active?.classList.add('is-playing');
     clip.play().catch(error => {

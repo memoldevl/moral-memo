@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  const MAX_DOTS = 5;
   const state = MM.load();
   const summary = id => MM.episodeSummary(id, state);
   const played = Object.keys(state.episodes).reverse();
@@ -47,20 +48,41 @@
 
     const track = card.querySelector('.track');
     if (!track) continue;
-    const dots = card.querySelectorAll('.dots i');
+    const strip = card.querySelector('.dots-strip');
+    const dots = strip.querySelectorAll('i');
+    const visible = Math.min(MAX_DOTS, dots.length);
+    strip.parentElement.style.setProperty('--count', visible);
     const arrows = card.querySelectorAll('[data-dir]');
-    let index = 0;
+    let index;
     function sync() {
-      const next = Math.round(track.scrollLeft / track.clientWidth);
-      if (index !== next) MM.stop();
+      const next = Math.max(0, Math.min(dots.length - 1, Math.round(track.scrollLeft / track.clientWidth)));
+      if (index === next) return;
+      if (index !== undefined) MM.stop();
       index = next;
       arrows[0].disabled = index === 0;
       arrows[1].disabled = index === dots.length - 1;
-      dots.forEach((dot, i) => dot.classList.toggle('current', i === index));
+      const start = Math.max(0, Math.min(index - Math.floor(visible / 2), dots.length - visible));
+      const end = start + visible - 1;
+      strip.style.setProperty('--start', start);
+      dots.forEach((dot, i) => {
+        // Keep earlier slots for the translation, but don't extend the strip past the window.
+        dot.hidden = i > end;
+        dot.classList.toggle('before', i < start);
+        dot.classList.toggle('current', i === index);
+        dot.classList.toggle('small', (i === start && start > 0) || (i === end && end < dots.length - 1));
+      });
+    }
+    function step(direction) {
+      track.scrollTo({left: (index + direction) * track.clientWidth});
     }
     track.addEventListener('scroll', sync, {passive:true});
     arrows.forEach(button => {
-      button.onclick = () => track.scrollTo({left: (index + Number(button.dataset.dir)) * track.clientWidth});
+      button.onclick = () => step(Number(button.dataset.dir));
+    });
+    card.querySelector('.reel').addEventListener('keydown', event => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      step(event.key === 'ArrowLeft' ? -1 : 1);
     });
     sync();
   }

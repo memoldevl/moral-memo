@@ -182,9 +182,22 @@ mark {
 }
 .reel-controls button { pointer-events: auto; background: #fffefaf0; box-shadow: 0 3px 6px #492f2240; }
 .reel-controls button:disabled { visibility: hidden; }
-.dots { display: flex; flex-wrap: wrap; gap: 5px; border-radius: 24px; padding: 7px 10px; background: #38291ea6; }
-.dots i { height: 7px; width: 7px; background: #ffffff90; border-radius: 4px; transition: width .22s; }
-.dots .current { width: 20px; background: white; }
+.dots {
+  --dot: 7px; --gap: 5px; --pill: 20px; --step: calc(var(--dot) + var(--gap));
+  box-sizing: content-box; width: calc(var(--pill) + (var(--count) - 1) * var(--step));
+  overflow: clip; border-radius: 24px; padding: 7px 10px; background: #38291ea6;
+}
+.dots-strip {
+  display: flex; width: max-content; gap: var(--gap);
+  transform: translateX(calc(-1 * var(--start) * var(--step))); transition: transform .25s;
+}
+.dots i {
+  height: var(--dot); width: var(--dot); background: #ffffff90; border-radius: 4px;
+  transition: width .25s, transform .25s;
+}
+.dots .before { visibility: hidden; }
+.dots .small { transform: scale(.6); }
+.dots .current { width: var(--pill); background: white; }
 figcaption { display: flex; gap: 14px; align-items: center; justify-content: space-between; background: #fbf4e6; padding: 16px 18px; flex: 1; }
 figcaption [lang=en] { font-weight: 600; line-height: 1.4; }
 figcaption .th { font-size: 14px; }
