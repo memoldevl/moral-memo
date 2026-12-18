@@ -3,72 +3,154 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Moral Memo — นิทานออฟฟิศ ฝึกอังกฤษไปด้วยกัน</title>
+<meta name="theme-color" content="#fff9ee">
+<title>นิทานออฟฟิศสั้นๆ ฝึกอังกฤษไปด้วยกัน — Moral Memo</title>
 <meta name="description" content="นิทานออฟฟิศสั้นๆ ฝึกอังกฤษไปด้วยกัน">
+<link rel="icon" href="assets/brand/profile.jpg">
+<link rel="preload" href="assets/fonts/Sarabun-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
+
+<script defer src="assets/js/points.js"></script>
+<script defer src="assets/js/site.js"></script>
+<script defer src="assets/js/home.js"></script>
 </head>
-<body>
-
-<div class="hero">
-<div class="wrap">
-<div class="cover-frame">
-<img class="cover" src="assets/brand/cover.jpg" alt="Hare, Tortoise, Fox and Owl — Moral Memo cast">
-<div class="sticky-note">นิทานออฟฟิศสั้นๆ ฝึกอังกฤษไปด้วยกัน</div>
-</div>
-<h1>Moral Memo<span class="brand-dot">.</span></h1>
-<a class="fb-link" href="https://www.facebook.com/profile.php?id=1478853565314411" target="_blank" rel="noopener">📘 ดูเพจ Facebook</a>
-<div><span class="points-badge" data-total>แต้มรวม: 0 คะแนน</span></div>
-</div></div>
-<div class="wrap">
-<section>
-<h2 class="section-title"><span class="tag">🎬</span> ตอนทั้งหมด</h2>
-<div class="ep-grid">
-<a class="ep-card" data-ep="ep01-hare-tortoise-dev" href="episodes/ep01-hare-tortoise-dev/index.html">
-<img src="episodes/ep01-hare-tortoise-dev/thumb.jpg" alt="The Hare and the Tortoise">
-<div class="scrim"></div>
-<div class="body">
-<h3>The Hare and the Tortoise</h3>
-<p class="sub">Dev Edition</p>
-<div class="meta">
-<span class="chip">คำศัพท์ 10 คำ</span>
-<span class="chip stars" data-stars>★ 0/9 · 0 คะแนน</span>
-</div></div></a>
-<a class="ep-card" data-ep="ep02-fox-grapes-ai" href="episodes/ep02-fox-grapes-ai/index.html">
-<img src="episodes/ep02-fox-grapes-ai/thumb.jpg" alt="The Fox and the Grapes">
-<div class="scrim"></div>
-<div class="body">
-<h3>The Fox and the Grapes</h3>
-<p class="sub">AI Edition</p>
-<div class="meta">
-<span class="chip">คำศัพท์ 10 คำ</span>
-<span class="chip stars" data-stars>★ 0/9 · 0 คะแนน</span>
-</div></div></a>
-</div>
-</section>
-<section>
-<h2 class="section-title"><span class="tag">🏆</span> Leaderboard ประจำสัปดาห์</h2>
-<div class="leaderboard-placeholder">เร็วๆ นี้ — ล็อกอินด้วย Facebook ได้ แต่ไม่บังคับ</div>
-</section>
-</div>
-
-<footer>
-  <div class="wrap">
-    <p>Moral Memo · <a href="https://www.facebook.com/profile.php?id=1478853565314411" target="_blank" rel="noopener">เฟซบุ๊กเพจ</a></p>
-    <p><a href="privacy.html">นโยบายความเป็นส่วนตัว / Privacy</a> · <a href="data-deletion.html">ลบข้อมูล / Data deletion</a></p>
-  </div>
+<body class="home">
+<header class="wrap topbar">
+  <a class="brand" href="index.html" aria-label="Moral Memo หน้าแรก">
+    <img src="assets/brand/profile.jpg" alt="" width="44" height="44">
+    <span>Moral Memo<small>นิทานออฟฟิศ · ฝึกอังกฤษ</small></span>
+  </a>
+  <div class="points" role="status"><span class="coin"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#star"/></svg></span><b data-total>0</b> แต้ม</div>
+</header>
+<main class="wrap">
+    <section class="hero">
+      <img class="cover" src="assets/brand/cover.jpg" alt="เต่า กระต่าย จิ้งจอก และหัวหน้านกฮูก">
+      <div class="hero-copy">
+        <p class="kicker">การ์ตูนสั้น · เสียงอังกฤษ + ซับไทย</p>
+        <h1>นิทานออฟฟิศสั้นๆ<br><mark>ฝึกอังกฤษ</mark>ไปด้วยกัน</h1>
+        <p>ดูนิทาน ฟังทีละประโยค แล้วเล่นเกมเก็บดาว</p>
+        <div class="hero-actions">
+          <a class="btn" href="#latest">เริ่มเลย <svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#arrow"/></svg></a>
+          <span class="tally"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#star"/></svg> <b id="tally">0</b> / 18 ดาว</span>
+        </div>
+      </div>
+    </section>
+    <section id="resume" hidden>
+      <h2>เล่นต่อจากที่ค้างไว้</h2>
+      <a class="card compact"><img alt=""><div><p class="edition"></p><h3 lang="en"></h3><p class="th"></p></div><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#next"/></svg></a>
+    </section>
+    <section id="latest">
+      <div class="heading"><h2>นิทานล่าสุด</h2><a class="text-btn" href="episodes.html">ดูทุกตอน <svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#next"/></svg></a></div>
+      <div class="ep-list"><article class="ep-card card" data-ep="ep02-fox-grapes-ai">
+      <div class="reel">
+      <div class="track" tabindex="0" aria-label="เลื่อนดูทีละฉาก"><figure>
+          <img loading="lazy" src="episodes/ep02-fox-grapes-ai/thumb.jpg" style="object-position:50% 22%" alt="">
+          <figcaption><div><p lang="en">The Fox hears about a new AI tool. &quot;Everyone says it's amazing!&quot;</p><p class="th">จิ้งจอกได้ยินเรื่อง AI ตัวใหม่ &quot;ใครๆ ก็บอกว่าสุดยอด!&quot;</p></div>
+            <button class="icon-btn listen" data-audio="episodes/ep02-fox-grapes-ai/audio/l1.mp3" aria-label="ฟังประโยคนี้"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#sound"/></svg></button></figcaption>
+        </figure><figure>
+          <img loading="lazy" src="assets/previews/ep02-fox-grapes-ai-1.jpg" style="object-position:50% 28%" alt="">
+          <figcaption><div><p lang="en">He types: &quot;Do my work. Fast.&quot; The AI writes him... a poem about cats.</p><p class="th">เขาพิมพ์ &quot;ทำงานให้หน่อย เร็วๆ&quot; AI ดันแต่งกลอนเกี่ยวกับแมวมาให้</p></div>
+            <button class="icon-btn listen" data-audio="episodes/ep02-fox-grapes-ai/audio/l2.mp3" aria-label="ฟังประโยคนี้"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#sound"/></svg></button></figcaption>
+        </figure><figure>
+          <img loading="lazy" src="assets/previews/ep02-fox-grapes-ai-2.jpg" style="object-position:50% 34%" alt="">
+          <figcaption><div><p lang="en">He tries again and again. Wrong! Wrong! Wrong!</p><p class="th">พยายามแล้วพยายามอีก ผิด! ผิด! ผิด!</p></div>
+            <button class="icon-btn listen" data-audio="episodes/ep02-fox-grapes-ai/audio/l3.mp3" aria-label="ฟังประโยคนี้"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#sound"/></svg></button></figcaption>
+        </figure><figure>
+          <img loading="lazy" src="assets/previews/ep02-fox-grapes-ai-3.jpg" style="object-position:50% 22%" alt="">
+          <figcaption><div><p lang="en">Finally, he gives up. &quot;AI is useless anyway!&quot;</p><p class="th">สุดท้ายก็ยอมแพ้ &quot;AI มันก็ไม่ได้เก่งจริงหรอก!&quot;</p></div>
+            <button class="icon-btn listen" data-audio="episodes/ep02-fox-grapes-ai/audio/l4.mp3" aria-label="ฟังประโยคนี้"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#sound"/></svg></button></figcaption>
+        </figure><figure>
+          <img loading="lazy" src="assets/previews/ep02-fox-grapes-ai-4.jpg" style="object-position:50% 48%" alt="">
+          <figcaption><div><p lang="en">Next to him, the Tortoise asks the AI clearly... and goes home at four p.m.</p><p class="th">ข้างๆ กัน เต่าสั่ง AI แบบชัดเจน แล้วก็กลับบ้านตั้งแต่สี่โมงเย็น</p></div>
+            <button class="icon-btn listen" data-audio="episodes/ep02-fox-grapes-ai/audio/l5.mp3" aria-label="ฟังประโยคนี้"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#sound"/></svg></button></figcaption>
+        </figure><figure>
+          <img loading="lazy" src="assets/previews/ep02-fox-grapes-ai-5.jpg" style="object-position:50% 8%" alt="">
+          <figcaption><div><p lang="en">The Hare whispers: &quot;Sour grapes!&quot;</p><p class="th">กระต่ายกระซิบ &quot;องุ่นเปรี้ยวชัดๆ!&quot;</p></div>
+            <button class="icon-btn listen" data-audio="episodes/ep02-fox-grapes-ai/audio/l6.mp3" aria-label="ฟังประโยคนี้"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#sound"/></svg></button></figcaption>
+        </figure></div>
+      <div class="reel-controls">
+        <button class="icon-btn" data-dir="-1" aria-label="ฉากก่อนหน้า" disabled><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#back"/></svg></button>
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <button class="icon-btn" data-dir="1" aria-label="ฉากถัดไป"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#next"/></svg></button>
+      </div>
+    </div>
+      <div class="ep-body">
+        <p class="edition">EP 02 · AI Edition</p>
+        <h3 lang="en"><a href="episodes/ep02-fox-grapes-ai/index.html">The Fox and the Grapes</a></h3>
+        <p class="th">สุนัขจิ้งจอกกับองุ่น ฉบับ AI</p>
+        <div class="stats"><span><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#words"/></svg> 10 คำศัพท์</span>
+          <span><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#star"/></svg> <span data-stars>0/9 ดาว</span></span></div>
+        <div class="actions">
+          <a class="btn" href="episodes/ep02-fox-grapes-ai/index.html">เปิดบทเรียน <svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#arrow"/></svg></a>
+          <button class="text-btn watch"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#play"/></svg> ดูคลิป</button>
+        </div>
+        <template><video controls preload="metadata" playsinline poster="episodes/ep02-fox-grapes-ai/thumb.jpg"><source src="episodes/ep02-fox-grapes-ai/video.mp4" type="video/mp4"></video></template>
+      </div>
+    </article><article class="ep-card card" data-ep="ep01-hare-tortoise-dev">
+      <div class="reel">
+      <div class="track" tabindex="0" aria-label="เลื่อนดูทีละฉาก"><figure>
+          <img loading="lazy" src="episodes/ep01-hare-tortoise-dev/thumb.jpg" style="object-position:50% 12%" alt="">
+          <figcaption><div><p lang="en">The Hare is a fast coder. He writes code very quickly.</p><p class="th">กระต่ายเขียนโค้ดเร็วมาก เร็วสุดๆ</p></div>
+            <button class="icon-btn listen" data-audio="episodes/ep01-hare-tortoise-dev/audio/l1.mp3" aria-label="ฟังประโยคนี้"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#sound"/></svg></button></figcaption>
+        </figure><figure>
+          <img loading="lazy" src="assets/previews/ep01-hare-tortoise-dev-1.jpg" style="object-position:50% 28%" alt="">
+          <figcaption><div><p lang="en">The Tortoise is slow, but he tests everything.</p><p class="th">เต่าช้า แต่เทสทุกอย่าง</p></div>
+            <button class="icon-btn listen" data-audio="episodes/ep01-hare-tortoise-dev/audio/l2.mp3" aria-label="ฟังประโยคนี้"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#sound"/></svg></button></figcaption>
+        </figure><figure>
+          <img loading="lazy" src="assets/previews/ep01-hare-tortoise-dev-2.jpg" style="object-position:50% 24%" alt="">
+          <figcaption><div><p lang="en">The boss says: &quot;The app must be ready on Friday!&quot;</p><p class="th">หัวหน้าบอกว่า &quot;แอปต้องเสร็จวันศุกร์!&quot;</p></div>
+            <button class="icon-btn listen" data-audio="episodes/ep01-hare-tortoise-dev/audio/l3.mp3" aria-label="ฟังประโยคนี้"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#sound"/></svg></button></figcaption>
+        </figure><figure>
+          <img loading="lazy" src="assets/previews/ep01-hare-tortoise-dev-3.jpg" style="object-position:50% 12%" alt="">
+          <figcaption><div><p lang="en">The Hare finishes on Monday. &quot;Easy!&quot; he says, and takes a nap.</p><p class="th">กระต่ายเสร็จตั้งแต่วันจันทร์ &quot;ง่ายจะตาย!&quot; แล้วก็นอนเลย</p></div>
+            <button class="icon-btn listen" data-audio="episodes/ep01-hare-tortoise-dev/audio/l4.mp3" aria-label="ฟังประโยคนี้"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#sound"/></svg></button></figcaption>
+        </figure><figure>
+          <img loading="lazy" src="assets/previews/ep01-hare-tortoise-dev-4.jpg" style="object-position:50% 16%" alt="">
+          <figcaption><div><p lang="en">On Friday, the app crashes. Bugs everywhere!</p><p class="th">วันศุกร์ แอปพัง บั๊กเต็มไปหมด!</p></div>
+            <button class="icon-btn listen" data-audio="episodes/ep01-hare-tortoise-dev/audio/l5.mp3" aria-label="ฟังประโยคนี้"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#sound"/></svg></button></figcaption>
+        </figure><figure>
+          <img loading="lazy" src="assets/previews/ep01-hare-tortoise-dev-5.jpg" style="object-position:50% 26%" alt="">
+          <figcaption><div><p lang="en">The Tortoise's app works perfectly.</p><p class="th">แอปของเต่าใช้งานได้สมบูรณ์แบบ</p></div>
+            <button class="icon-btn listen" data-audio="episodes/ep01-hare-tortoise-dev/audio/l6.mp3" aria-label="ฟังประโยคนี้"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#sound"/></svg></button></figcaption>
+        </figure></div>
+      <div class="reel-controls">
+        <button class="icon-btn" data-dir="-1" aria-label="ฉากก่อนหน้า" disabled><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#back"/></svg></button>
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <button class="icon-btn" data-dir="1" aria-label="ฉากถัดไป"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#next"/></svg></button>
+      </div>
+    </div>
+      <div class="ep-body">
+        <p class="edition">EP 01 · Dev Edition</p>
+        <h3 lang="en"><a href="episodes/ep01-hare-tortoise-dev/index.html">The Hare and the Tortoise</a></h3>
+        <p class="th">กระต่ายกับเต่า ฉบับโปรแกรมเมอร์</p>
+        <div class="stats"><span><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#words"/></svg> 10 คำศัพท์</span>
+          <span><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#star"/></svg> <span data-stars>0/9 ดาว</span></span></div>
+        <div class="actions">
+          <a class="btn" href="episodes/ep01-hare-tortoise-dev/index.html">เปิดบทเรียน <svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#arrow"/></svg></a>
+          <button class="text-btn watch"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#play"/></svg> ดูคลิป</button>
+        </div>
+        <template><video controls preload="metadata" playsinline poster="episodes/ep01-hare-tortoise-dev/thumb.jpg"><source src="episodes/ep01-hare-tortoise-dev/video.mp4" type="video/mp4"></video></template>
+      </div>
+    </article></div>
+      <a class="btn ghost archive-link" href="episodes.html"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#grid"/></svg> ดูทุกตอน</a>
+    </section>
+    <div class="extras">
+      <section><h2>ทีมออฟฟิศ</h2><div class="cast card"><a href="episodes.html?cast=hare"><span class="face hare" data-accent="hare" aria-hidden="true"></span><b lang="en">Hare</b>กระต่าย</a><a href="episodes.html?cast=tortoise"><span class="face tortoise" data-accent="tortoise" aria-hidden="true"></span><b lang="en">Tortoise</b>เต่า</a><a href="episodes.html?cast=fox"><span class="face fox" data-accent="fox" aria-hidden="true"></span><b lang="en">Fox</b>จิ้งจอก</a><a href="episodes.html?cast=owl"><span class="face owl" data-accent="owl" aria-hidden="true"></span><b lang="en">Owl</b>นกฮูก</a></div></section>
+      <section class="card teaser">
+        <div class="podium" aria-hidden="true"><span class="face hare" data-accent="hare" aria-hidden="true"></span><span class="face tortoise" data-accent="tortoise" aria-hidden="true"></span><span class="face fox" data-accent="fox" aria-hidden="true"></span></div>
+        <div><p class="kicker">เร็วๆ นี้</p><h2>อันดับประจำสัปดาห์</h2><p>เก็บแต้มรอลุ้นอันดับกับเพื่อนๆ ได้เลย</p></div>
+      </section>
+    </div>
+    <dialog id="viewer" aria-labelledby="clip-title">
+      <div class="heading"><h2 id="clip-title" lang="en"></h2><button class="icon-btn" aria-label="ปิด"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#close"/></svg></button></div>
+      <div class="player"></div><a class="btn">ไปเล่นเกม <svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#arrow"/></svg></a>
+    </dialog>
+    </main>
+<footer class="wrap">
+  <a class="footer-brand" href="https://www.facebook.com/profile.php?id=1478853565314411" target="_blank" rel="noopener">Moral Memo บน Facebook <svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#next"/></svg></a>
+  <p>แต้มและดาวเก็บไว้ในเบราว์เซอร์นี้เท่านั้น</p>
+  <nav><a href="index.html">หน้าแรก</a><a href="episodes.html">ดูทุกตอน</a>
+    <a href="privacy.html">ความเป็นส่วนตัว</a><a href="data-deletion.html">ลบข้อมูล</a></nav>
 </footer>
 </body>
 </html>
-
-<script src="assets/js/points.js"></script>
-<script>
-document.addEventListener('DOMContentLoaded', function(){
-  MM.renderTotalBadge(document.querySelector('.points-badge[data-total]'));
-  document.querySelectorAll('.ep-card[data-ep]').forEach(function(card){
-    var epId = card.getAttribute('data-ep');
-    var s = MM.episodeSummary(epId);
-    var chip = card.querySelector('[data-stars]');
-    if(chip) chip.textContent = '★ ' + s.starsSum + '/' + s.maxStars + ' · ' + s.points + ' คะแนน';
-  });
-});
-</script>

@@ -3,18 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Data Deletion / การลบข้อมูล — Moral Memo</title>
-<meta name="description" content="Data deletion instructions for Moral Memo">
+<meta name="theme-color" content="#fff9ee">
+<title>การลบข้อมูล / Data Deletion — Moral Memo</title>
+<meta name="description" content="Data Deletion">
+<link rel="icon" href="assets/brand/profile.jpg">
+<link rel="preload" href="assets/fonts/Sarabun-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
+
+<script defer src="assets/js/points.js"></script>
+<script defer src="assets/js/site.js"></script>
 </head>
-<body>
-
-<div class="wrap" style="padding-top:16px">
-<p><a href="index.html">← กลับหน้าแรก</a></p>
-<h1>การลบข้อมูล / Data Deletion</h1>
-
-<section>
-<h2 class="section-title">ภาษาไทย</h2>
+<body class="legal">
+<header class="wrap topbar">
+  <a class="brand" href="index.html" aria-label="Moral Memo หน้าแรก">
+    <img src="assets/brand/profile.jpg" alt="" width="44" height="44">
+    <span>Moral Memo<small>นิทานออฟฟิศ · ฝึกอังกฤษ</small></span>
+  </a>
+  <div class="points" role="status"><span class="coin"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#star"/></svg></span><b data-total>0</b> แต้ม</div>
+</header>
+<main class="wrap">
+          <a class="back" href="index.html"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#back"/></svg> หน้าแรก</a>
+          <div class="legal-title"><span class="face owl" data-accent="owl" aria-hidden="true"></span><div><p class="edition" lang="en">Data Deletion</p><h1>การลบข้อมูล</h1></div></div>
+          <section class="card">
+<h2>ภาษาไทย</h2>
 <p>เนื่องจากปัจจุบันเว็บไซต์นี้ไม่มีระบบบัญชีผู้ใช้ และคะแนน/ความคืบหน้าทั้งหมดถูกเก็บไว้ใน localStorage ของเบราว์เซอร์คุณเท่านั้น (ไม่ได้ส่งขึ้นเซิร์ฟเวอร์ของเรา) คุณจึงสามารถลบข้อมูลได้เองทันทีโดย:</p>
 <ol>
 <li>กดปุ่ม <b>"รีเซ็ตแต้มทั้งหมด"</b> ในหน้าตอนใดก็ได้ของเว็บไซต์ หรือ</li>
@@ -22,23 +33,22 @@
 </ol>
 <p>หากในอนาคตมีการเปิดใช้ฟีเจอร์ "ล็อกอินด้วย Facebook" (ไม่บังคับ) เราจะเก็บเฉพาะชื่อที่แสดง, Facebook App-Scoped User ID และคะแนนสะสมไว้บนเซิร์ฟเวอร์ของเรา — คุณสามารถขอให้ลบข้อมูลเหล่านี้ได้โดยส่งอีเมลมาที่ <a href="mailto:hermes.i2303+moralmemo@gmail.com">hermes.i2303+moralmemo@gmail.com</a> พร้อมระบุชื่อบัญชี Facebook ที่ใช้ล็อกอิน เราจะลบข้อมูลที่เกี่ยวข้องให้ภายใน 30 วัน และจะตอบกลับยืนยันทางอีเมล</p>
 </section>
-<section>
-<h2 class="section-title">English</h2>
+<section class="card" lang="en">
+<h2>English</h2>
 <p>Since this site currently has no user accounts, and all points/progress are stored only in your browser's localStorage (never sent to our servers), you can delete your data immediately yourself by:</p>
 <ol>
-<li>Clicking <b>"Reset all points"</b> on any episode page, or</li>
+<li>Clicking <b>"รีเซ็ตแต้มทั้งหมด" (Reset all points)</b> on any episode page, or</li>
 <li>Clearing site data for this domain in your browser (e.g. "Clear browsing data" / "Site settings → Clear data")</li>
 </ol>
 <p>If an optional "Login with Facebook" feature is enabled in the future, we will store only your display name, Facebook App-Scoped User ID, and accumulated points on our server. You can request deletion of that data by emailing <a href="mailto:hermes.i2303+moralmemo@gmail.com">hermes.i2303+moralmemo@gmail.com</a> with the Facebook account name you used to log in. We will delete the associated data within 30 days and confirm by email.</p>
 </section>
 
-</div>
-
-<footer>
-  <div class="wrap">
-    <p>Moral Memo · <a href="https://www.facebook.com/profile.php?id=1478853565314411" target="_blank" rel="noopener">เฟซบุ๊กเพจ</a></p>
-    <p><a href="privacy.html">นโยบายความเป็นส่วนตัว / Privacy</a> · <a href="data-deletion.html">ลบข้อมูล / Data deletion</a></p>
-  </div>
+        </main>
+<footer class="wrap">
+  <a class="footer-brand" href="https://www.facebook.com/profile.php?id=1478853565314411" target="_blank" rel="noopener">Moral Memo บน Facebook <svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#next"/></svg></a>
+  <p>แต้มและดาวเก็บไว้ในเบราว์เซอร์นี้เท่านั้น</p>
+  <nav><a href="index.html">หน้าแรก</a><a href="episodes.html">ดูทุกตอน</a>
+    <a href="privacy.html">ความเป็นส่วนตัว</a><a href="data-deletion.html">ลบข้อมูล</a></nav>
 </footer>
 </body>
 </html>

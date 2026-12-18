@@ -34,6 +34,8 @@
     if(isNewBest){
       state.episodes[epId][gameId] = {points: points, stars: stars, maxPoints: maxPoints};
     }
+    state.lastEpisode = epId;
+    delete state.resume;
     save(state);
     return {
       points: points,
@@ -54,8 +56,7 @@
     return total;
   }
 
-  function episodeSummary(epId){
-    var state = load();
+  function episodeSummary(epId, state = load()){
     var ep = state.episodes[epId] || {};
     var games = ["listen", "match", "sentence"];
     var points = 0, starsSum = 0, played = 0;

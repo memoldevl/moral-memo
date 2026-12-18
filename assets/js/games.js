@@ -1,310 +1,376 @@
-// Moral Memo — generic game engines, driven by per-episode data.json embedded in the page
-(function(){
-  "use strict";
+// Each episode contains its lesson and three focused game views, linked by hash.
+(() => {
+  'use strict';
+  const ep = JSON.parse(document.querySelector('#game-data').textContent);
+  const stage = document.querySelector('.game-stage');
+  const lesson = document.querySelector('main.wrap');
+  const games = ['listen', 'match', 'sentence'];
+  const icon = name => '<svg class="ic" aria-hidden="true"><use href="../../assets/img/icons.svg#' + name + '"/></svg>';
+  const $ = selector => stage.querySelector(selector);
+  const gameCard = key => document.getElementById('game-' + key);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let timer;
 
-  function shuffle(arr){
-    var a = arr.slice();
-    for(var i=a.length-1;i>0;i--){
-      var j = Math.floor(Math.random()*(i+1));
-      var t=a[i]; a[i]=a[j]; a[j]=t;
+  function shuffle(values) {
+    const a = values.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
     }
     return a;
   }
-
-  function normalize(s){
-    return (s||"").toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, "").replace(/\s+/g," ").trim();
+  function button(className, text, action) {
+    const el = document.createElement('button');
+    el.className = className;
+    el.textContent = text;
+    el.onclick = action;
+    return el;
   }
-
-  function el(tag, cls, html){
-    var e = document.createElement(tag);
-    if(cls) e.className = cls;
-    if(html !== undefined) e.innerHTML = html;
-    return e;
-  }
-
-  function playAudio(src){
-    try{
-      var a = new Audio(src);
-      a.play().catch(function(){});
-    }catch(e){}
-  }
-
-  var CONFETTI_COLORS = ["#ef8d3c", "#5f9e6f", "#3d4f82", "#8b6fb0", "#e0a53a"];
-
-  function burstConfetti(container){
-    for(var i=0;i<16;i++){
-      var p = el("div", "confetti-piece");
-      p.style.left = (Math.random()*100) + "%";
-      p.style.background = CONFETTI_COLORS[i % CONFETTI_COLORS.length];
-      p.style.animationDelay = (Math.random()*0.15) + "s";
-      container.appendChild(p);
-      (function(piece){ setTimeout(function(){ piece.remove(); }, 1200); })(p);
+  function updatePointsUI() {
+    MM.renderScore();
+    const state = MM.load();
+    const s = MM.episodeSummary(ep.id, state);
+    document.querySelector('#ep-points-value').textContent = 'ตอนนี้เก็บได้ ' + s.points + ' แต้ม · ' + s.starsSum + '/9 ดาว';
+    for (const el of document.querySelectorAll('[data-best]')) {
+      const best = state.episodes[ep.id]?.[el.dataset.best];
+      const pending = state.resume?.id === ep.id && state.resume.game === el.dataset.best;
+      el.textContent = pending ? 'เล่นต่อจากที่ค้างไว้' : best ? best.stars + '/3 ดาว · ' + best.points + ' แต้ม' : '';
     }
   }
-
-  function resultScreen(container, points, maxPoints, onPlayAgain, avatarSrc){
-    var pct = maxPoints > 0 ? points / maxPoints : 0;
-    var stars = pct >= 0.9 ? 3 : (pct >= 0.6 ? 2 : 1);
-    var starSpans = "";
-    for(var i=0;i<3;i++){ starSpans += "<span>" + (i < stars ? "★" : "☆") + "</span>"; }
-    var msg = stars === 3 ? "เก่งมาก! สุดยอดไปเลย" : (stars === 2 ? "เก่งมาก! ใกล้เต็มแล้ว" : "ลองอีกทีได้นะ สู้ๆ");
-    container.innerHTML = "";
-    container.style.position = "relative";
-    var box = el("div", "result-screen");
-    if(avatarSrc){
-      var av = el("img", "avatar");
-      av.src = avatarSrc; av.alt = "";
-      box.appendChild(av);
+  document.querySelector('#reset-btn').onclick = () => {
+    if (confirm('ลบแต้ม ดาว และเกมที่เล่นค้างไว้ของทุกตอนในเบราว์เซอร์นี้ไหม?')) {
+      MM.resetAll();
+      updatePointsUI();
     }
-    box.appendChild(el("div", "stars", starSpans));
-    box.appendChild(el("div", "msg", msg));
-    box.appendChild(el("div", "pts", "ได้ " + points + " / " + maxPoints + " คะแนน"));
-    var btn = el("button", "btn", "เล่นอีกครั้ง");
-    btn.onclick = onPlayAgain;
-    box.appendChild(btn);
-    container.appendChild(box);
-    if(stars >= 2) burstConfetti(container);
-    return stars;
-  }
-
-  function updatePointsUI(epId){
-    var badge = document.querySelector(".points-badge[data-total]");
-    if(badge && window.MM) badge.textContent = "แต้มรวม: " + MM.totalPoints() + " คะแนน";
-    if(epId && window.MM){
-      var panel = document.getElementById("ep-points-value");
-      if(panel){
-        var s = MM.episodeSummary(epId);
-        panel.textContent = s.points + " คะแนน · " + s.starsSum + "/" + s.maxStars + " ดาว";
-      }
-    }
-  }
-
-  // ---------- Game 1: Listen & pick ----------
-  function initListenGame(root, epId, vocab, avatarSrc){
-    var stage = root.querySelector(".game-stage");
-    var allWords = vocab.map(function(v){return v.en;});
-
-    function buildQuestions(){
-      return shuffle(vocab).map(function(v){
-        var distractors = shuffle(allWords.filter(function(w){return w !== v.en;})).slice(0,3);
-        var options = shuffle([v.en].concat(distractors));
-        return {vocab: v, options: options};
-      });
-    }
-
-    function run(){
-      var questions = buildQuestions();
-      var qi = 0, points = 0, maxPoints = questions.length * 10;
-
-      function showQuestion(){
-        if(qi >= questions.length){
-          resultScreen(stage, points, maxPoints, run, avatarSrc);
-          var r = MM.recordResult(epId, "listen", points, maxPoints);
-          updatePointsUI(epId);
-          return;
-        }
-        var q = questions[qi];
-        stage.innerHTML = "";
-        var head = el("div", "progress-row", "คำที่ " + (qi+1) + " / " + questions.length);
-        stage.appendChild(head);
-        var playRow = el("div");
-        var pb = el("button", "play-btn", "▶");
-        pb.setAttribute("aria-label","ฟังคำศัพท์");
-        pb.onclick = function(){ playAudio(q.vocab.audio); };
-        playRow.appendChild(pb);
-        playRow.appendChild(el("span", null, "&nbsp; กดฟังแล้วเลือกคำที่ถูกต้อง"));
-        stage.appendChild(playRow);
-        var grid = el("div", "options-grid");
-        var attempted = false, answered = false;
-        q.options.forEach(function(opt){
-          var b = el("button", "opt-btn", opt);
-          b.onclick = function(){
-            if(answered) return;
-            if(opt === q.vocab.en){
-              answered = true;
-              b.classList.add("correct");
-              points += attempted ? 5 : 10;
-              setTimeout(function(){ qi++; showQuestion(); }, 500);
-            }else{
-              b.classList.add("wrong");
-              b.disabled = true;
-              attempted = true;
-            }
-          };
-          grid.appendChild(b);
-        });
-        stage.appendChild(grid);
-        setTimeout(function(){ playAudio(q.vocab.audio); }, 150);
-      }
-      showQuestion();
-    }
-    root.querySelector(".game-start").onclick = run;
-  }
-
-  // ---------- Game 2: Match English <-> Thai ----------
-  function initMatchGame(root, epId, vocab, avatarSrc){
-    var stage = root.querySelector(".game-stage");
-
-    function run(){
-      var pairs = shuffle(vocab);
-      var points = 0, maxPoints = pairs.length * 10;
-      var matchedCount = 0, firstTryLeft = {};
-      pairs.forEach(function(p){ firstTryLeft[p.en] = true; });
-
-      stage.innerHTML = "";
-      var head = el("div", "progress-row", "แตะคำอังกฤษ แล้วแตะคำแปลไทยให้ตรงกัน");
-      stage.appendChild(head);
-      var cols = el("div", "match-cols");
-      var leftCol = el("div", "match-col");
-      var rightCol = el("div", "match-col");
-      cols.appendChild(leftCol); cols.appendChild(rightCol);
-      stage.appendChild(cols);
-
-      var leftTiles = shuffle(pairs.map(function(p){return {key:p.en, label:p.en};}));
-      var rightTiles = shuffle(pairs.map(function(p){return {key:p.en, label:p.th};}));
-      var selectedLeft = null, selectedRight = null;
-      var tileEls = {left:{}, right:{}};
-
-      function makeTile(info, side){
-        var b = el("button", "match-tile", info.label);
-        b.dataset.key = info.key;
-        b.onclick = function(){
-          if(b.classList.contains("matched")) return;
-          if(side === "left"){
-            if(selectedLeft) selectedLeft.classList.remove("selected");
-            selectedLeft = b; b.classList.add("selected");
-          }else{
-            if(selectedRight) selectedRight.classList.remove("selected");
-            selectedRight = b; b.classList.add("selected");
-          }
-          tryMatch();
-        };
-        tileEls[side][info.key] = tileEls[side][info.key] || [];
-        tileEls[side][info.key].push(b);
-        return b;
-      }
-      leftTiles.forEach(function(t){ leftCol.appendChild(makeTile(t, "left")); });
-      rightTiles.forEach(function(t){ rightCol.appendChild(makeTile(t, "right")); });
-
-      function tryMatch(){
-        if(!selectedLeft || !selectedRight) return;
-        if(selectedLeft.dataset.key === selectedRight.dataset.key){
-          var key = selectedLeft.dataset.key;
-          points += firstTryLeft[key] ? 10 : 5;
-          selectedLeft.classList.add("matched"); selectedLeft.classList.remove("selected");
-          selectedRight.classList.add("matched"); selectedRight.classList.remove("selected");
-          selectedLeft.disabled = true; selectedRight.disabled = true;
-          matchedCount++;
-          selectedLeft = null; selectedRight = null;
-          if(matchedCount >= pairs.length){
-            setTimeout(function(){
-              resultScreen(stage, points, maxPoints, run, avatarSrc);
-              MM.recordResult(epId, "match", points, maxPoints);
-              updatePointsUI(epId);
-            }, 400);
-          }
-        }else{
-          var l = selectedLeft, r = selectedRight;
-          firstTryLeft[l.dataset.key] = false;
-          l.classList.add("wrong-flash"); r.classList.add("wrong-flash");
-          setTimeout(function(){
-            l.classList.remove("wrong-flash","selected");
-            r.classList.remove("wrong-flash","selected");
-          }, 450);
-          selectedLeft = null; selectedRight = null;
-        }
-      }
-    }
-    root.querySelector(".game-start").onclick = run;
-  }
-
-  // ---------- Game 3: Sentence builder ----------
-  function initSentenceGame(root, epId, lines, avatarSrc){
-    var stage = root.querySelector(".game-stage");
-
-    function run(){
-      var questions = shuffle(lines);
-      var qi = 0, points = 0, maxPoints = questions.length * 10;
-
-      function showQuestion(){
-        if(qi >= questions.length){
-          resultScreen(stage, points, maxPoints, run, avatarSrc);
-          MM.recordResult(epId, "sentence", points, maxPoints);
-          updatePointsUI(epId);
-          return;
-        }
-        var q = questions[qi];
-        var words = q.en.replace(/[“”]/g,'"').split(/\s+/).filter(Boolean);
-        var target = normalize(q.en);
-        var chips = shuffle(words.map(function(w, idx){ return {w:w, id:idx}; }));
-        var placed = [];
-        var attempted = false;
-
-        stage.innerHTML = "";
-        stage.appendChild(el("div", "progress-row", "ประโยคที่ " + (qi+1) + " / " + questions.length));
-        stage.appendChild(el("div", "line-row", "<div class=\"text\"><p class=\"th\">" + q.th + "</p></div>"));
-        var answerRow = el("div", "chip-row answer");
-        var chipRow = el("div", "chip-row");
-        stage.appendChild(answerRow);
-        stage.appendChild(chipRow);
-        var checkBtn = el("button", "btn small", "ตรวจคำตอบ");
-        checkBtn.style.marginTop = "10px";
-        stage.appendChild(checkBtn);
-        var feedback = el("div", "progress-row");
-        feedback.style.marginTop = "8px";
-        stage.appendChild(feedback);
-
-        function renderAnswer(){
-          answerRow.innerHTML = "";
-          placed.forEach(function(c){
-            var chip = el("button", "word-chip placed", c.w);
-            chip.onclick = function(){
-              placed = placed.filter(function(x){return x.id !== c.id;});
-              renderAnswer(); renderChips();
-            };
-            answerRow.appendChild(chip);
-          });
-        }
-        function renderChips(){
-          chipRow.innerHTML = "";
-          chips.forEach(function(c){
-            var used = placed.some(function(p){return p.id === c.id;});
-            var chip = el("button", "word-chip" + (used ? " used" : ""), c.w);
-            chip.disabled = used;
-            chip.onclick = function(){
-              if(used) return;
-              placed.push(c);
-              renderAnswer(); renderChips();
-            };
-            chipRow.appendChild(chip);
-          });
-        }
-        renderAnswer(); renderChips();
-
-        checkBtn.onclick = function(){
-          var attemptStr = normalize(placed.map(function(c){return c.w;}).join(" "));
-          if(attemptStr === target){
-            points += attempted ? 5 : 10;
-            feedback.textContent = "ถูกต้อง! 🎉";
-            feedback.style.color = "#2e6a45";
-            checkBtn.disabled = true;
-            setTimeout(function(){ qi++; showQuestion(); }, 700);
-          }else{
-            attempted = true;
-            feedback.textContent = "ยังไม่ถูก ลองสลับคำดูอีกครั้งนะ";
-            feedback.style.color = "#e06565";
-          }
-        };
-      }
-      showQuestion();
-    }
-    root.querySelector(".game-start").onclick = run;
-  }
-
-  window.MMGames = {
-    initListenGame: initListenGame,
-    initMatchGame: initMatchGame,
-    initSentenceGame: initSentenceGame,
-    updatePointsUI: updatePointsUI
   };
+
+  function start(game, replay = false) {
+    const card = gameCard(game);
+    const items = game === 'sentence' ? ep.sentences : ep.vocab;
+    const size = items.length;
+    const max = size * 10;
+    const saved = MM.load().resume;
+    const resume = !replay && saved?.id === ep.id && saved.game === game && saved.order?.length === size;
+    // Indices keep partial runs compact. Only completed games affect the best scores.
+    const run = resume ? saved : {
+      id: ep.id, game, order: shuffle(items.map((_, i) => i)), done: [], missed: [], placed: [], points: 0
+    };
+    let locked = false;
+    let result;
+    function save() {
+      const state = MM.load();
+      state.resume = run;
+      MM.save(state);
+    }
+    save();
+    stage.dataset.game = game;
+    stage.dataset.accent = card.dataset.accent;
+    stage.innerHTML = `
+      <header class="game-head">
+        <a class="icon-btn" href="#games" aria-label="กลับไปเลือกเกม">${icon('back')}</a>
+        <div><small>EP ${ep.number}</small><h1></h1></div>
+        <div class="points"><span class="coin">${icon('star')}</span><b id="score"></b> แต้ม</div>
+      </header>
+      <div class="play">
+        <progress aria-label="ความคืบหน้า" max="${size}" value="0"></progress>
+        <div class="progress-row"><span></span><span></span></div>
+        <div class="coach"><div class="buddy"></div>
+          <div class="bubble card" role="status"><b></b><p></p></div>
+        </div>
+        <div class="board"></div>
+        <p class="hint">ครั้งแรกได้ 10 แต้ม · ลองใหม่ได้ 5 แต้ม</p>
+      </div>`;
+    $('h1').textContent = card.querySelector('h3').textContent;
+    $('.buddy').append(card.querySelector('.face').cloneNode(true));
+    const board = $('.board');
+    const buddy = $('.buddy');
+    const bubble = $('.bubble');
+    function progress() {
+      $('#score').textContent = run.points;
+      $('progress').value = run.done.length;
+      const unit = {listen:'คำ', match:'คู่', sentence:'ประโยค'}[game];
+      $('.progress-row span').textContent = 'ทำแล้ว ' + run.done.length + '/' + size + ' ' + unit;
+    }
+    function say(title, text, mood = '') {
+      bubble.querySelector('b').textContent = title;
+      bubble.querySelector('p').textContent = text;
+      buddy.className = 'buddy';
+      void buddy.offsetWidth;
+      if (mood) buddy.classList.add(mood);
+      bubble.dataset.mood = mood;
+    }
+    function retry(index, tip) {
+      if (!run.missed.includes(index)) run.missed.push(index);
+      save();
+      say('ใกล้แล้ว ลองอีกทีนะ', tip, 'think');
+    }
+    function correct(index, next) {
+      locked = true;
+      const award = run.missed.includes(index) ? 5 : 10;
+      run.points += award;
+      run.done.push(index);
+      run.placed = [];
+      if (run.done.length === size) {
+        result = MM.recordResult(ep.id, game, run.points, max);
+        updatePointsUI();
+      } else {
+        save();
+      }
+      progress();
+      const score = $('.points');
+      score.classList.remove('bump');
+      void score.offsetWidth;
+      score.classList.add('bump');
+      say('เก่งมาก! +' + award + ' แต้ม', game === 'sentence' ? 'เรียงได้ครบแล้ว' : items[index].en + ' · ' + items[index].th, 'happy');
+      timer = setTimeout(() => {
+        locked = false;
+        if (result) finish();
+        else next();
+      }, reduced.matches ? 150 : 650);
+    }
+
+    function listen(index) {
+      const word = items[index];
+      say('ได้ยินคำไหนเอ่ย?', 'แตะลำโพงเพื่อฟังอีกครั้ง');
+      board.innerHTML = `<button class="listen-again btn" aria-label="ฟังคำศัพท์">${icon('sound')}</button>
+        <div class="options-grid" lang="en"></div>`;
+      const play = $('.listen-again');
+      play.dataset.audio = word.audio;
+      const others = shuffle(items.filter(v => v.en !== word.en)).slice(0, 3);
+      for (const option of shuffle([word, ...others])) {
+        const choice = button('opt-btn tile', option.en, () => {
+          if (locked) return;
+          if (option.en === word.en) {
+            choice.classList.add('correct');
+            correct(index, question);
+          } else {
+            choice.disabled = true;
+            choice.classList.add('retry');
+            retry(index, 'ฟังอีกครั้ง แล้วเลือกคำที่ได้ยิน');
+          }
+        });
+        $('.options-grid').append(choice);
+      }
+      MM.play(word.audio, play);
+    }
+
+    function match() {
+      const rounds = Math.ceil(size / 5);
+      const perRound = Math.ceil(size / rounds);
+      const round = Math.floor(run.done.length / perRound);
+      const ids = run.order.slice(round * perRound, (round + 1) * perRound);
+      const previous = run.done.filter(id => ids.includes(id));
+      const remaining = ids.filter(id => !previous.includes(id));
+      const left = shuffle(remaining);
+      let right = shuffle(remaining);
+      for (let i = 0; i < 12 && right.length > 1 && right.some((id, j) => left[j] === id); i++) {
+        right = shuffle(remaining);
+      }
+      $('.progress-row span:last-child').textContent = 'รอบ ' + (round + 1) + '/' + rounds;
+      say('จับคู่คำศัพท์กัน', 'แตะคำอังกฤษ แล้วเลือกคำแปล');
+      board.innerHTML = '<div class="match-cols"><b lang="en">English</b><b>ความหมาย</b></div>';
+      const grid = $('.match-cols');
+      function markPair(row) {
+        const tick = document.createElement('span');
+        tick.className = 'pair-check';
+        tick.style.gridRow = (row + 2) + ' / span 1';
+        tick.innerHTML = icon('check');
+        grid.append(tick);
+      }
+      previous.forEach((_, row) => markPair(row));
+      let selected;
+      function select(tile) {
+        if (locked) return;
+        if (selected) {
+          selected.classList.remove('selected');
+          selected.setAttribute('aria-pressed', 'false');
+        }
+        if (tile === selected) { selected = null; return; }
+        const id = Number(tile.dataset.id);
+        if (tile.dataset.side === 'en') MM.play(items[id].audio);
+        if (!selected || selected.dataset.side === tile.dataset.side) {
+          selected = tile;
+          selected.classList.add('selected');
+          selected.setAttribute('aria-pressed', 'true');
+          return;
+        }
+
+        const pair = [selected, tile];
+        const enId = Number(pair.find(t => t.dataset.side === 'en').dataset.id);
+        selected = null;
+        if (pair[0].dataset.id !== pair[1].dataset.id) {
+          locked = true;
+          retry(enId, 'ลองจับคู่ใหม่ ยังเก็บแต้มได้');
+          pair.forEach(t => t.classList.add('retry'));
+          timer = setTimeout(() => {
+            pair.forEach(t => t.classList.remove('retry'));
+            locked = false;
+          }, 460);
+          return;
+        }
+
+        // Reorder each side independently, keeping the solved pair on a common grid row.
+        const tiles = [...grid.querySelectorAll('button')];
+        const before = tiles.map(t => t.getBoundingClientRect().top);
+        pair.forEach(t => {
+          t.disabled = true;
+          t.classList.add('matched');
+          t.style.order = previous.length;
+        });
+        markPair(previous.length);
+        previous.push(id);
+        if (!reduced.matches) {
+          tiles.forEach((t, i) => {
+            const delta = before[i] - t.getBoundingClientRect().top;
+            if (delta) t.animate([{transform:'translateY(' + delta + 'px)'}, {transform:'none'}],
+              {duration:340, easing:'cubic-bezier(.2,.8,.2,1)'});
+          });
+        }
+        correct(id, () => { if (previous.length === ids.length) question(); });
+      }
+      // Two columns with independent order. Grid auto-placement keeps long translations aligned.
+      for (const [side, words] of [['en', left], ['th', right]]) {
+        [...previous, ...words].forEach((id, i) => {
+          const tile = button('match-tile tile', items[id][side], () => select(tile));
+          tile.dataset.side = side;
+          tile.dataset.id = id;
+          tile.dataset.key = items[id].en;
+          tile.lang = side;
+          tile.setAttribute('aria-pressed', 'false');
+          tile.disabled = previous.includes(id);
+          tile.classList.toggle('matched', tile.disabled);
+          tile.style.order = tile.disabled ? i : i + 10;
+          grid.append(tile);
+        });
+      }
+    }
+
+    function sentence(index) {
+      const q = items[index];
+      const normalize = text => text.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, '').replace(/\s+/g, ' ').trim();
+      const words = q.en.replace(/[“”]/g, '"').split(/\s+/).filter(Boolean);
+      const pool = shuffle(words.map((_, i) => i));
+      const placed = run.placed;
+      const prompt = () => say('เรียงประโยคกัน', q.th);
+      prompt();
+      board.innerHTML = `
+        <div class="chip-row answer" lang="en" aria-label="ประโยคของคุณ"></div>
+        <div class="chip-row bank" lang="en"></div>
+        <div class="sentence-actions"><button class="btn check">ตรวจคำตอบ</button>
+          <button class="text-btn clear">เริ่มเรียงใหม่</button></div>
+        <p class="feedback" role="status"></p>`;
+      const check = $('.check');
+      function render() {
+        $('.answer').replaceChildren();
+        $('.bank').replaceChildren();
+        placed.forEach((id, i) => {
+          $('.answer').append(button('word-chip placed', words[id], () => {
+            if (!locked) { placed.splice(i, 1); render(); }
+          }));
+        });
+        for (const id of pool) {
+          const chip = button('word-chip', words[id], () => {
+            if (!locked) { placed.push(id); render(); }
+          });
+          chip.disabled = placed.includes(id);
+          $('.bank').append(chip);
+        }
+        check.disabled = placed.length !== words.length;
+        $('.clear').disabled = !placed.length;
+        $('.feedback').textContent = 'แตะคำในประโยคเพื่อนำออก';
+        save();
+      }
+      render();
+      $('.clear').onclick = () => {
+        if (!locked) { placed.length = 0; render(); prompt(); }
+      };
+      check.onclick = () => {
+        if (locked) return;
+        if (normalize(placed.map(i => words[i]).join(' ')) === normalize(q.en)) {
+          check.disabled = true;
+          $('.feedback').textContent = 'ถูกต้อง เก่งมาก!';
+          correct(index, question);
+        } else {
+          retry(index, q.th);
+          $('.feedback').textContent = 'ลองสลับคำอีกนิด เริ่มด้วย “' + words[0] + '”';
+        }
+      };
+    }
+
+    function question() {
+      MM.stop();
+      progress();
+      const index = run.order[run.done.length];
+      ({listen, match, sentence})[game](index);
+      window.scrollTo({top:0, behavior:'instant'});
+    }
+
+    function finish() {
+      MM.stop();
+      const next = games[games.indexOf(game) + 1];
+      const nextCard = next && gameCard(next);
+      const first = size - run.missed.length;
+      $('.play').remove();
+      const box = document.createElement('section');
+      box.className = 'result-screen';
+      box.innerHTML = `
+        <div class="finale">
+          <img src="thumb.jpg" alt="">
+          <div class="stars" role="img" aria-label="${result.stars} จาก 3 ดาว"></div>
+        </div>
+        <h2><mark>เก่งมาก!</mark></h2>
+        <p>${first === size ? 'ถูกทุกข้อตั้งแต่ครั้งแรกเลย' : 'เล่นครบทุกข้อแล้ว ฝึกอีกครั้งเมื่อพร้อมนะ'}</p>
+        <div class="scores card">
+          <span><b>${run.points}/${max}</b>แต้มรอบนี้</span>
+          <span><b>${first}/${size}</b>ถูกครั้งแรก</span>
+          <span><b>${result.total}</b>แต้มสะสม</span>
+        </div>
+        <div class="result-actions">
+          <a class="btn" href="${nextCard ? '#play-' + next : '../../episodes.html'}">
+            ${nextCard ? 'เกมต่อไป · ' + nextCard.querySelector('h3').textContent : 'เลือกนิทานตอนอื่น'} ${icon('arrow')}
+          </a>
+          <button class="text-btn replay">${icon('replay')} เล่นอีกครั้ง</button>
+          <a href="#games" class="text-btn">กลับบทเรียน</a>
+        </div>
+        <div class="review"><h3>${game === 'sentence' ? 'ทบทวนประโยค' : 'ทบทวนคำศัพท์'}</h3></div>`;
+      stage.append(box);
+      for (let i = 0; i < 3; i++) {
+        const star = document.createElement('span');
+        star.className = i < result.stars ? 'earned' : '';
+        star.style.setProperty('--i', i);
+        star.innerHTML = icon('star');
+        $('.stars').append(star);
+      }
+      $('.replay').onclick = () => start(game, true);
+      const review = lesson.querySelector(game === 'sentence' ? '.transcript' : '.words').cloneNode(true);
+      $('.review').append(review);
+      const moral = lesson.querySelector('.moral');
+      if (moral) box.append(moral.cloneNode(true));
+      window.scrollTo({top:0, behavior:'instant'});
+    }
+    question();
+  }
+
+  function route() {
+    clearTimeout(timer);
+    MM.stop();
+    const game = location.hash.replace(/^#play-/, '');
+    const playing = games.includes(game) && !!gameCard(game);
+    const wasPlaying = !stage.hidden;
+    stage.hidden = !playing;
+    lesson.hidden = !!playing;
+    document.querySelector('.topbar').hidden = !!playing;
+    document.querySelector('footer').hidden = !!playing;
+    if (playing) start(game);
+    else {
+      updatePointsUI();
+      if (wasPlaying) {
+        stage.replaceChildren();
+        const target = document.getElementById(location.hash.slice(1)) || gameCard(stage.dataset.game) || lesson;
+        target.scrollIntoView({behavior:'instant'});
+      }
+    }
+  }
+  window.addEventListener('hashchange', route);
+  route();
 })();
