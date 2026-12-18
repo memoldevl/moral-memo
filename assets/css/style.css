@@ -198,15 +198,20 @@ mark {
 .dots .before { visibility: hidden; }
 .dots .small { transform: scale(.6); }
 .dots .current { width: var(--pill); background: white; }
-figcaption { display: flex; gap: 14px; align-items: center; justify-content: space-between; background: #fbf4e6; padding: 16px 18px; flex: 1; }
-figcaption [lang=en] { font-weight: 600; line-height: 1.4; }
-figcaption .th { font-size: 14px; }
+/* Fixed-size text blocks so cards line up side by side whatever the sentence length
+   (ohm: cards looked unbalanced). Full sentences live on the episode page. */
+figcaption { display: flex; gap: 14px; align-items: center; justify-content: space-between; background: #fbf4e6; padding: 16px 18px; height: 148px; flex: none; }
+figcaption [lang=en] { font-weight: 600; line-height: 1.4; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+figcaption .th { font-size: 14px; line-height: 1.5; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .ep-body { padding: 18px 20px 24px; display: flex; flex-direction: column; flex: 1; }
-.ep-body h3 { font-size: 22px; letter-spacing: -.3px; }
+.ep-body h3 { font-size: 22px; letter-spacing: -.3px; line-height: 1.25; min-height: 2.5em; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.ep-body > .th { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; }
 .stats { font-size: 14px; color: var(--ink-2); gap: 6px 16px; font-weight: 600; margin-block: 14px 20px; }
 .stats > span:first-child .ic { color: var(--tortoise-deep); }
 .actions { gap: 14px; margin-top: auto; }
-.actions .btn { flex: 1 1 150px; }
+.actions { flex-wrap: nowrap; align-items: center; }
+.actions .btn { flex: 1 1 auto; }
+.actions .watch { flex: none; white-space: nowrap; }
 .watch { padding-inline: 10px; color: var(--ink-2); }
 .archive-link { display: flex; width: fit-content; margin: 26px auto 0; }
 .cast { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 24px 16px 18px; }

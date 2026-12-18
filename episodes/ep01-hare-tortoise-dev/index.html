@@ -8,11 +8,12 @@
 <meta name="description" content="Dev Edition">
 <link rel="icon" href="../../assets/brand/profile.jpg">
 <link rel="preload" href="../../assets/fonts/Sarabun-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="../../assets/css/style.css?v=d7598717">
-<link rel="stylesheet" href="../../assets/css/games.css?v=fbc0b6dc">
+<link rel="stylesheet" href="../../assets/css/style.css?v=b5ec4b9a">
+<link rel="stylesheet" href="../../assets/css/games.css?v=82291998">
 <script defer src="../../assets/js/points.js?v=105a9ef7"></script>
 <script defer src="../../assets/js/site.js?v=f9e977c8"></script>
-<script defer src="../../assets/js/games.js?v=51c47296"></script>
+<script defer src="../../assets/js/sfx.js?v=c7c86b35"></script>
+<script defer src="../../assets/js/games.js?v=2c2c4548"></script>
 </head>
 <body class="episode">
 <header class="wrap topbar">
@@ -31,7 +32,7 @@
         <nav><a href="#script">บทเต็ม</a><a href="#vocab">คำศัพท์</a><a href="#games">เกมฝึกภาษา</a></nav>
       </div>
       <div class="lesson">
-        <div class="media"><div class="player"><video controls preload="metadata" playsinline poster="thumb.jpg"><source src="video.mp4" type="video/mp4"></video></div><a class="text-btn fb" target="_blank" rel="noopener" href="https://www.facebook.com/reel/1712240913770823/">ดูรีลบน Facebook ↗</a></div>
+        <div class="media"><div class="player"><template><iframe title="The Hare and the Tortoise บน Facebook" src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1712240913770823%2F&amp;show_text=false" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe></template><button class="load-reel"><img src="thumb.jpg" alt=""><span class="btn">ดูคลิปผ่าน Facebook</span></button></div><a class="text-btn fb" target="_blank" rel="noopener" href="https://www.facebook.com/reel/1712240913770823/">ดูรีลบน Facebook ↗</a></div>
         <div class="practice">
           <section class="card moral"><h2 class="kicker">ข้อคิดจากเรื่องนี้</h2>
           <p lang="en">Slow and steady ships the product.</p><p class="th">ช้าแต่ชัวร์ ของถึงมือลูกค้า</p></section>
@@ -61,7 +62,7 @@
         <div><p lang="en">The boss says: &quot;The app must be ready on Friday!&quot;</p><p class="th">หัวหน้าบอกว่า &quot;แอปต้องเสร็จวันศุกร์!&quot;</p></div>
       </div><div class="audio-row">
         <button class="icon-btn listen" data-audio="audio/l4.mp3" aria-label="ฟัง The Hare finishes on Monday. &quot;Easy!&quot; he says, and takes a nap."><svg class="ic" aria-hidden="true"><use href="../../assets/img/icons.svg#sound"/></svg></button>
-        <div><p lang="en">The Hare finishes on Monday. &quot;Easy!&quot; he says, and takes a nap.</p><p class="th">กระต่ายเสร็จตั้งแต่วันจันทร์ &quot;ง่ายจะตาย!&quot; แล้วก็นอนเลย</p></div>
+        <div><p lang="en">The Hare finishes on Monday. &quot;Easy!&quot; he says, and takes a nap.</p><p class="th">กระต่ายเสร็จตั้งแต่วันจันทร์ &quot;ง่ายจะตาย!&quot; แล้วก็งีบเลย</p></div>
       </div><div class="audio-row">
         <button class="icon-btn listen" data-audio="audio/l5.mp3" aria-label="ฟัง On Friday, the app crashes. Bugs everywhere!"><svg class="ic" aria-hidden="true"><use href="../../assets/img/icons.svg#sound"/></svg></button>
         <div><p lang="en">On Friday, the app crashes. Bugs everywhere!</p><p class="th">วันศุกร์ แอปพัง บั๊กเต็มไปหมด!</p></div>
@@ -111,7 +112,7 @@
         <button class="text-btn" id="reset-btn">รีเซ็ตแต้มทั้งหมด</button></div>
     </main>
     <main class="game-stage" hidden></main>
-    <script type="application/json" id="game-data">{"id":"ep01-hare-tortoise-dev","number":"01","vocab":[{"en":"hare","th":"กระต่ายป่า","audio":"audio/vocab/hare.mp3"},{"en":"tortoise","th":"เต่าบก","audio":"audio/vocab/tortoise.mp3"},{"en":"quickly","th":"อย่างรวดเร็ว","audio":"audio/vocab/quickly.mp3"},{"en":"test","th":"ทดสอบ","audio":"audio/vocab/test.mp3"},{"en":"finish","th":"ทำเสร็จ","audio":"audio/vocab/finish.mp3"},{"en":"take a nap","th":"งีบหลับ","audio":"audio/vocab/take_a_nap.mp3"},{"en":"crash","th":"พัง / ล่ม","audio":"audio/vocab/crash.mp3"},{"en":"bug","th":"ข้อผิดพลาดในโปรแกรม","audio":"audio/vocab/bug.mp3"},{"en":"perfectly","th":"อย่างสมบูรณ์แบบ","audio":"audio/vocab/perfectly.mp3"},{"en":"slow and steady","th":"ช้าแต่มั่นคง","audio":"audio/vocab/slow_and_steady.mp3"}],"sentences":[{"en":"The Hare is a fast coder. He writes code very quickly.","th":"กระต่ายเขียนโค้ดเร็วมาก เร็วสุดๆ","audio":"audio/l1.mp3"},{"en":"The Tortoise is slow, but he tests everything.","th":"เต่าช้า แต่เทสทุกอย่าง","audio":"audio/l2.mp3"},{"en":"The boss says: \"The app must be ready on Friday!\"","th":"หัวหน้าบอกว่า \"แอปต้องเสร็จวันศุกร์!\"","audio":"audio/l3.mp3"},{"en":"The Hare finishes on Monday. \"Easy!\" he says, and takes a nap.","th":"กระต่ายเสร็จตั้งแต่วันจันทร์ \"ง่ายจะตาย!\" แล้วก็นอนเลย","audio":"audio/l4.mp3"},{"en":"On Friday, the app crashes. Bugs everywhere!","th":"วันศุกร์ แอปพัง บั๊กเต็มไปหมด!","audio":"audio/l5.mp3"},{"en":"The Tortoise's app works perfectly.","th":"แอปของเต่าใช้งานได้สมบูรณ์แบบ","audio":"audio/l6.mp3"},{"en":"Moral of the story: slow and steady ships the product.","th":"ข้อคิด: ช้าแต่ชัวร์ ของถึงมือลูกค้า","audio":"audio/l7.mp3"}]}</script>
+    <script type="application/json" id="game-data">{"id":"ep01-hare-tortoise-dev","number":"01","vocab":[{"en":"hare","th":"กระต่ายป่า","audio":"audio/vocab/hare.mp3"},{"en":"tortoise","th":"เต่าบก","audio":"audio/vocab/tortoise.mp3"},{"en":"quickly","th":"อย่างรวดเร็ว","audio":"audio/vocab/quickly.mp3"},{"en":"test","th":"ทดสอบ","audio":"audio/vocab/test.mp3"},{"en":"finish","th":"ทำเสร็จ","audio":"audio/vocab/finish.mp3"},{"en":"take a nap","th":"งีบหลับ","audio":"audio/vocab/take_a_nap.mp3"},{"en":"crash","th":"พัง / ล่ม","audio":"audio/vocab/crash.mp3"},{"en":"bug","th":"ข้อผิดพลาดในโปรแกรม","audio":"audio/vocab/bug.mp3"},{"en":"perfectly","th":"อย่างสมบูรณ์แบบ","audio":"audio/vocab/perfectly.mp3"},{"en":"slow and steady","th":"ช้าแต่มั่นคง","audio":"audio/vocab/slow_and_steady.mp3"}],"sentences":[{"en":"The Hare is a fast coder. He writes code very quickly.","th":"กระต่ายเขียนโค้ดเร็วมาก เร็วสุดๆ","audio":"audio/l1.mp3"},{"en":"The Tortoise is slow, but he tests everything.","th":"เต่าช้า แต่เทสทุกอย่าง","audio":"audio/l2.mp3"},{"en":"The boss says: \"The app must be ready on Friday!\"","th":"หัวหน้าบอกว่า \"แอปต้องเสร็จวันศุกร์!\"","audio":"audio/l3.mp3"},{"en":"The Hare finishes on Monday. \"Easy!\" he says, and takes a nap.","th":"กระต่ายเสร็จตั้งแต่วันจันทร์ \"ง่ายจะตาย!\" แล้วก็งีบเลย","audio":"audio/l4.mp3"},{"en":"On Friday, the app crashes. Bugs everywhere!","th":"วันศุกร์ แอปพัง บั๊กเต็มไปหมด!","audio":"audio/l5.mp3"},{"en":"The Tortoise's app works perfectly.","th":"แอปของเต่าใช้งานได้สมบูรณ์แบบ","audio":"audio/l6.mp3"},{"en":"Moral of the story: slow and steady ships the product.","th":"ข้อคิด: ช้าแต่ชัวร์ ของถึงมือลูกค้า","audio":"audio/l7.mp3"}]}</script>
 <footer class="wrap">
   <a class="footer-brand" href="https://www.facebook.com/profile.php?id=1478853565314411" target="_blank" rel="noopener">Moral Memo บน Facebook <svg class="ic" aria-hidden="true"><use href="../../assets/img/icons.svg#next"/></svg></a>
   <p>แต้มและดาวเก็บไว้ในเบราว์เซอร์นี้เท่านั้น</p>

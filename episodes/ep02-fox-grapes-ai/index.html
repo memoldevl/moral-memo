@@ -8,11 +8,12 @@
 <meta name="description" content="AI Edition">
 <link rel="icon" href="../../assets/brand/profile.jpg">
 <link rel="preload" href="../../assets/fonts/Sarabun-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="../../assets/css/style.css?v=d7598717">
-<link rel="stylesheet" href="../../assets/css/games.css?v=fbc0b6dc">
+<link rel="stylesheet" href="../../assets/css/style.css?v=b5ec4b9a">
+<link rel="stylesheet" href="../../assets/css/games.css?v=82291998">
 <script defer src="../../assets/js/points.js?v=105a9ef7"></script>
 <script defer src="../../assets/js/site.js?v=f9e977c8"></script>
-<script defer src="../../assets/js/games.js?v=51c47296"></script>
+<script defer src="../../assets/js/sfx.js?v=c7c86b35"></script>
+<script defer src="../../assets/js/games.js?v=2c2c4548"></script>
 </head>
 <body class="episode">
 <header class="wrap topbar">
@@ -61,7 +62,7 @@
         <div><p lang="en">He tries again and again. Wrong! Wrong! Wrong!</p><p class="th">พยายามแล้วพยายามอีก ผิด! ผิด! ผิด!</p></div>
       </div><div class="audio-row">
         <button class="icon-btn listen" data-audio="audio/l4.mp3" aria-label="ฟัง Finally, he gives up. &quot;AI is useless anyway!&quot;"><svg class="ic" aria-hidden="true"><use href="../../assets/img/icons.svg#sound"/></svg></button>
-        <div><p lang="en">Finally, he gives up. &quot;AI is useless anyway!&quot;</p><p class="th">สุดท้ายก็ยอมแพ้ &quot;AI มันก็ไม่ได้เก่งจริงหรอก!&quot;</p></div>
+        <div><p lang="en">Finally, he gives up. &quot;AI is useless anyway!&quot;</p><p class="th">สุดท้ายก็ยอมแพ้ &quot;AI มันก็ไร้ประโยชน์อยู่แล้ว!&quot;</p></div>
       </div><div class="audio-row">
         <button class="icon-btn listen" data-audio="audio/l5.mp3" aria-label="ฟัง Next to him, the Tortoise asks the AI clearly... and goes home at four p.m."><svg class="ic" aria-hidden="true"><use href="../../assets/img/icons.svg#sound"/></svg></button>
         <div><p lang="en">Next to him, the Tortoise asks the AI clearly... and goes home at four p.m.</p><p class="th">ข้างๆ กัน เต่าสั่ง AI แบบชัดเจน แล้วก็กลับบ้านตั้งแต่สี่โมงเย็น</p></div>
@@ -70,7 +71,7 @@
         <div><p lang="en">The Hare whispers: &quot;Sour grapes!&quot;</p><p class="th">กระต่ายกระซิบ &quot;องุ่นเปรี้ยวชัดๆ!&quot;</p></div>
       </div><div class="audio-row">
         <button class="icon-btn listen" data-audio="audio/l7.mp3" aria-label="ฟัง &quot;Sour grapes&quot; means saying you don't want something because you can't get it."><svg class="ic" aria-hidden="true"><use href="../../assets/img/icons.svg#sound"/></svg></button>
-        <div><p lang="en">&quot;Sour grapes&quot; means saying you don't want something because you can't get it.</p><p class="th">&quot;องุ่นเปรี้ยว&quot; คือการบอกว่าไม่อยากได้ เพราะจริงๆ แล้วได้ไม่ถึง</p></div>
+        <div><p lang="en">&quot;Sour grapes&quot; means saying you don't want something because you can't get it.</p><p class="th">&quot;องุ่นเปรี้ยว&quot; คือการบอกว่าไม่อยากได้ เพราะจริงๆ แล้วเอื้อมไม่ถึง</p></div>
       </div><div class="audio-row">
         <button class="icon-btn listen" data-audio="audio/l8.mp3" aria-label="ฟัง Moral of the story: don't blame the tool. Learn to use it."><svg class="ic" aria-hidden="true"><use href="../../assets/img/icons.svg#sound"/></svg></button>
         <div><p lang="en">Moral of the story: don't blame the tool. Learn to use it.</p><p class="th">ข้อคิด: อย่าโทษเครื่องมือ หัดใช้มันให้เป็น</p></div>
@@ -114,7 +115,7 @@
         <button class="text-btn" id="reset-btn">รีเซ็ตแต้มทั้งหมด</button></div>
     </main>
     <main class="game-stage" hidden></main>
-    <script type="application/json" id="game-data">{"id":"ep02-fox-grapes-ai","number":"02","vocab":[{"en":"hear","th":"ได้ยิน","audio":"audio/vocab/hear.mp3"},{"en":"amazing","th":"สุดยอด / น่าทึ่ง","audio":"audio/vocab/amazing.mp3"},{"en":"tool","th":"เครื่องมือ","audio":"audio/vocab/tool.mp3"},{"en":"fast","th":"เร็ว","audio":"audio/vocab/fast.mp3"},{"en":"again and again","th":"ครั้งแล้วครั้งเล่า","audio":"audio/vocab/again_and_again.mp3"},{"en":"wrong","th":"ผิด","audio":"audio/vocab/wrong.mp3"},{"en":"give up","th":"ยอมแพ้","audio":"audio/vocab/give_up.mp3"},{"en":"useless","th":"ไร้ประโยชน์","audio":"audio/vocab/useless.mp3"},{"en":"clearly","th":"อย่างชัดเจน","audio":"audio/vocab/clearly.mp3"},{"en":"sour grapes","th":"องุ่นเปรี้ยว (แกล้งบอกว่าไม่อยากได้)","audio":"audio/vocab/sour_grapes.mp3"}],"sentences":[{"en":"The Fox hears about a new AI tool. \"Everyone says it's amazing!\"","th":"จิ้งจอกได้ยินเรื่อง AI ตัวใหม่ \"ใครๆ ก็บอกว่าสุดยอด!\"","audio":"audio/l1.mp3"},{"en":"He types: \"Do my work. Fast.\" The AI writes him... a poem about cats.","th":"เขาพิมพ์ \"ทำงานให้หน่อย เร็วๆ\" AI ดันแต่งกลอนเกี่ยวกับแมวมาให้","audio":"audio/l2.mp3"},{"en":"He tries again and again. Wrong! Wrong! Wrong!","th":"พยายามแล้วพยายามอีก ผิด! ผิด! ผิด!","audio":"audio/l3.mp3"},{"en":"Finally, he gives up. \"AI is useless anyway!\"","th":"สุดท้ายก็ยอมแพ้ \"AI มันก็ไม่ได้เก่งจริงหรอก!\"","audio":"audio/l4.mp3"},{"en":"Next to him, the Tortoise asks the AI clearly... and goes home at four p.m.","th":"ข้างๆ กัน เต่าสั่ง AI แบบชัดเจน แล้วก็กลับบ้านตั้งแต่สี่โมงเย็น","audio":"audio/l5.mp3"},{"en":"The Hare whispers: \"Sour grapes!\"","th":"กระต่ายกระซิบ \"องุ่นเปรี้ยวชัดๆ!\"","audio":"audio/l6.mp3"},{"en":"\"Sour grapes\" means saying you don't want something because you can't get it.","th":"\"องุ่นเปรี้ยว\" คือการบอกว่าไม่อยากได้ เพราะจริงๆ แล้วได้ไม่ถึง","audio":"audio/l7.mp3"},{"en":"Moral of the story: don't blame the tool. Learn to use it.","th":"ข้อคิด: อย่าโทษเครื่องมือ หัดใช้มันให้เป็น","audio":"audio/l8.mp3"}]}</script>
+    <script type="application/json" id="game-data">{"id":"ep02-fox-grapes-ai","number":"02","vocab":[{"en":"hear","th":"ได้ยิน","audio":"audio/vocab/hear.mp3"},{"en":"amazing","th":"สุดยอด / น่าทึ่ง","audio":"audio/vocab/amazing.mp3"},{"en":"tool","th":"เครื่องมือ","audio":"audio/vocab/tool.mp3"},{"en":"fast","th":"เร็ว","audio":"audio/vocab/fast.mp3"},{"en":"again and again","th":"ครั้งแล้วครั้งเล่า","audio":"audio/vocab/again_and_again.mp3"},{"en":"wrong","th":"ผิด","audio":"audio/vocab/wrong.mp3"},{"en":"give up","th":"ยอมแพ้","audio":"audio/vocab/give_up.mp3"},{"en":"useless","th":"ไร้ประโยชน์","audio":"audio/vocab/useless.mp3"},{"en":"clearly","th":"อย่างชัดเจน","audio":"audio/vocab/clearly.mp3"},{"en":"sour grapes","th":"องุ่นเปรี้ยว (แกล้งบอกว่าไม่อยากได้)","audio":"audio/vocab/sour_grapes.mp3"}],"sentences":[{"en":"The Fox hears about a new AI tool. \"Everyone says it's amazing!\"","th":"จิ้งจอกได้ยินเรื่อง AI ตัวใหม่ \"ใครๆ ก็บอกว่าสุดยอด!\"","audio":"audio/l1.mp3"},{"en":"He types: \"Do my work. Fast.\" The AI writes him... a poem about cats.","th":"เขาพิมพ์ \"ทำงานให้หน่อย เร็วๆ\" AI ดันแต่งกลอนเกี่ยวกับแมวมาให้","audio":"audio/l2.mp3"},{"en":"He tries again and again. Wrong! Wrong! Wrong!","th":"พยายามแล้วพยายามอีก ผิด! ผิด! ผิด!","audio":"audio/l3.mp3"},{"en":"Finally, he gives up. \"AI is useless anyway!\"","th":"สุดท้ายก็ยอมแพ้ \"AI มันก็ไร้ประโยชน์อยู่แล้ว!\"","audio":"audio/l4.mp3"},{"en":"Next to him, the Tortoise asks the AI clearly... and goes home at four p.m.","th":"ข้างๆ กัน เต่าสั่ง AI แบบชัดเจน แล้วก็กลับบ้านตั้งแต่สี่โมงเย็น","audio":"audio/l5.mp3"},{"en":"The Hare whispers: \"Sour grapes!\"","th":"กระต่ายกระซิบ \"องุ่นเปรี้ยวชัดๆ!\"","audio":"audio/l6.mp3"},{"en":"\"Sour grapes\" means saying you don't want something because you can't get it.","th":"\"องุ่นเปรี้ยว\" คือการบอกว่าไม่อยากได้ เพราะจริงๆ แล้วเอื้อมไม่ถึง","audio":"audio/l7.mp3"},{"en":"Moral of the story: don't blame the tool. Learn to use it.","th":"ข้อคิด: อย่าโทษเครื่องมือ หัดใช้มันให้เป็น","audio":"audio/l8.mp3"}]}</script>
 <footer class="wrap">
   <a class="footer-brand" href="https://www.facebook.com/profile.php?id=1478853565314411" target="_blank" rel="noopener">Moral Memo บน Facebook <svg class="ic" aria-hidden="true"><use href="../../assets/img/icons.svg#next"/></svg></a>
   <p>แต้มและดาวเก็บไว้ในเบราว์เซอร์นี้เท่านั้น</p>
